@@ -2,9 +2,12 @@ const express = require("express");
 
 const { criarBanco } = require("./database");
 
+const cors = require("cors");
+
 const app = express();
 
 app.use(express.json());
+app.use(cors());
 
 app.get("/", (req, res) => {
   res.send(`
@@ -16,11 +19,7 @@ app.get("/", (req, res) => {
         `);
 });
 
-const PORT = 3000;
 
-app.listen(PORT, () => {
-  console.log(`Servidor rodando na porta http://localhost:${PORT}`);
-});
 
 app.get("/incidentes", async (req, res) => {
   const db = await criarBanco();
@@ -121,3 +120,9 @@ app.delete('/incidentes/:id', async (req, res) => {
   res.send(`O Incidente de ID ${id} foi removido com sucesso!!`);
 });
 
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Servidor rodando na porta http://localhost:${PORT}`);
+});
